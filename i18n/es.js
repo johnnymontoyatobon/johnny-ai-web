@@ -60,7 +60,7 @@ const texts = {
   'Pet Awesome frame: cat in a desk bed': 'Cuadro de Pet Awesome: gato en una cama de escritorio',
   'AI architect and AI content creator, building agentic automations and AI video.': 'Arquitecto de IA y creador de contenido con IA: construyo automatizaciones con agentes y video con IA.',
   'Watch the reel': 'Ver los videos',
-  'Background motion': 'Movimiento de fondo',
+  'Pause background motion': 'Pausar movimiento de fondo',
   'Pause': 'Pausar',
   'I create Automations, short-form AI-powered commercials, visual storytelling, and creative systems that showcase what generative AI can truly do.': 'Creo automatizaciones, comerciales cortos con IA, narrativa visual y sistemas creativos que muestran lo que la IA generativa puede hacer de verdad.',
   'I specialize in AI-generated automation, visuals, short-form video production, Ads, Amazing Text Scripts, and creative experimentation using advanced generative tools for process improvement. My work blends storytelling, aesthetics, and workflow automation to produce content designed for modern digital platforms.': 'Me especializo en automatización con IA, piezas visuales, producción de video corto, anuncios, guiones que atrapan y experimentación creativa con herramientas generativas avanzadas para mejorar procesos. Mi trabajo une narrativa, estética y automatización de flujos para producir contenido pensado para las plataformas digitales de hoy.',
