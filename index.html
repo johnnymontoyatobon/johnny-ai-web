@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // First visit: the browser decides the language. After a click on EN/ES, that choice wins. Search engines are never redirected.
+    (function () {
+      if (location.pathname !== '/' || /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
+      var want = '';
+      try { want = localStorage.getItem('lang') || ''; } catch (e) {}
+      if (!want) want = /^es/i.test(navigator.language || '') ? 'es' : 'en';
+      if (want === 'es') location.replace('/es/' + location.search + location.hash);
+    })();
+  </script>
   <title>Johnny Montoya | AI Architect and AI Content Creator</title>
   <meta name="description" content="Johnny Montoya, AI architect and AI content creator. Agentic AI automation, AI commercials and visual assets for brands. Founder of Super Mega Automations.">
   <meta name="keywords" content="AI Content Creator Portfolio, Generative AI Video Production, AI Visual Storytelling, Prompt Engineering, Short-Form AI Commercials, Cinematic AI Ads, AI Brand Content, Agentic AI Automation">
@@ -52,7 +62,11 @@
           </ul>
         </details>
       </nav>
-      <a class="btn btn--quiet nav__cta" href="https://supermegaia.com/#agenda">Book a diagnosis</a>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a>
+        <a href="/es/" hreflang="es" lang="es" data-lang="es">ES</a>
+      </div>
+      <a class="btn btn--quiet nav__cta" href="https://supermegaia.com/en/#agenda">Book a diagnosis</a>
     </div>
   </header>
 
@@ -84,7 +98,7 @@
           <h1 id="hero-title">Johnny Montoya</h1>
           <p class="hero__lede">AI architect and AI content creator, building agentic automations and AI video.</p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="https://supermegaia.com/#agenda">Book a diagnosis</a>
+            <a class="btn btn--primary" href="https://supermegaia.com/en/#agenda">Book a diagnosis</a>
             <a class="btn btn--line" href="#videos">Watch the reel</a>
           </div>
         </div>
@@ -98,7 +112,7 @@
         <h2 id="about-title" class="about__statement">I create Automations, short-form AI-powered commercials, visual storytelling, and creative systems that showcase what generative AI can truly do.</h2>
         <div class="about__body">
           <p>I specialize in AI-generated automation, visuals, short-form video production, Ads, Amazing Text Scripts, and creative experimentation using advanced generative tools for process improvement. My work blends storytelling, aesthetics, and workflow automation to produce content designed for modern digital platforms.</p>
-          <p class="about__agency">Founder of <a href="https://supermegaia.com/">Super Mega Automations</a>, my AI agency.</p>
+          <p class="about__agency">Founder of <a href="https://supermegaia.com/en/">Super Mega Automations</a>, my AI agency.</p>
         </div>
         <div class="about__lists">
           <div>
@@ -285,20 +299,20 @@
       <div class="container">
         <div class="channel">
           <a class="channel__avatar" href="https://www.youtube.com/@SerMejorAhora"><img src="/media/ser-mejor-ahora-channel-1200.webp" srcset="/media/ser-mejor-ahora-channel-640.webp 640w, /media/ser-mejor-ahora-channel-1200.webp 900w" sizes="200px" width="900" height="900" alt="Ser Mejor Ahora channel avatar" loading="lazy" decoding="async"></a>
-          <div class="channel__text" lang="es">
-            <h2 id="youtube-title">Ser Mejor Ahora en YouTube</h2>
-            <p>Bienvenido a Ser Mejor Ahora, un espacio creado para ayudarte a reprogramar tu mente, recuperar tu energía interna y volver a creer en ti.</p>
+          <div class="channel__text">
+            <h2 id="youtube-title">Ser Mejor Ahora on YouTube</h2>
+            <p>Welcome to Ser Mejor Ahora (“Be Better Now”), a space created to help you reprogram your mind, recover your inner energy and believe in yourself again.</p>
             <details class="tools">
-              <summary>Leer la descripción completa del canal</summary>
-              <p>Aquí encontrarás:</p>
+              <summary>Read the full channel description</summary>
+              <p>Here you will find:</p>
               <ul>
-                <li>Motivación calmada (no agresiva)</li>
-                <li>Afirmaciones para fortalecer tu autoestima</li>
-                <li>Mensajes para cuando te sientes cansado emocionalmente</li>
-                <li>Meditaciones para dormir profundamente</li>
-                <li>Reflexiones que te reconectan con tu propósito</li>
+                <li>Calm motivation (never aggressive)</li>
+                <li>Affirmations to strengthen your self-esteem</li>
+                <li>Messages for when you feel emotionally tired</li>
+                <li>Meditations for deep sleep</li>
+                <li>Reflections that reconnect you with your purpose</li>
               </ul>
-              <p>No venimos a forzarte. No venimos a exigirte. Venimos a recordarte tu valor. Si has estado sintiendo agotamiento, bloqueo, ansiedad o falta de motivación, este canal es para ti. La motivación no se perdió: solo está esperando a que tu mente se sienta en paz de nuevo. Escucha, respira, suelta la presión. Tu energía va a regresar. Tu propósito sigue dentro de ti. Y lo vamos a despertar juntos. SER MEJOR AHORA Un día a la vez.</p>
+              <p>We are not here to force you. We are not here to demand anything from you. We are here to remind you of your worth. If you have been feeling exhaustion, blocks, anxiety or a lack of motivation, this channel is for you. Motivation was not lost: it is only waiting for your mind to feel at peace again. Listen, breathe, let go of the pressure. Your energy will come back. Your purpose is still inside you. And we are going to awaken it together. SER MEJOR AHORA One day at a time.</p>
             </details>
             <a class="btn btn--line" href="https://www.youtube.com/@SerMejorAhora">Open the channel</a>
           </div>
@@ -368,7 +382,7 @@
           <h2 id="writing-title">Content Writing</h2>
           <p>Ebooks, guides and a final project, written with ChatGPT 4o mini and built in Canva.</p>
         </div>
-        <ul class="docs"><li><a href="https://drive.google.com/file/d/143lCXkRzR6jltZUfzYowg_AmErDjwZ-d/view" target="_blank" rel="noopener"><img src="/media/writing-01-640.webp" width="640" height="904" alt="" loading="lazy" decoding="async"><span class="doc__name" lang="es">Bienestar Emocional</span><span class="doc__where">Open in Google Drive</span></a></li><li><a href="https://drive.google.com/file/d/1KqW5kkhmSazVeKnNOvcx97PhS2R1mzFi/view" target="_blank" rel="noopener"><img src="/media/writing-02-640.webp" width="640" height="904" alt="" loading="lazy" decoding="async"><span class="doc__name" lang="es">Compañía Total</span><span class="doc__where">Open in Google Drive</span></a></li><li><a href="https://drive.google.com/file/d/1E_lbiyMlHMOtcFZYKHHklajD42KK6YAs/view" target="_blank" rel="noopener"><img src="/media/writing-03-640.webp" width="640" height="904" alt="" loading="lazy" decoding="async"><span class="doc__name" lang="es">Control Total</span><span class="doc__where">Open in Google Drive</span></a></li><li><a href="https://drive.google.com/file/d/1GKve3ECLBzUFzMmu72JnUUeyATQqlfYs/view" target="_blank" rel="noopener"><img src="/media/writing-04-640.webp" width="640" height="904" alt="" loading="lazy" decoding="async"><span class="doc__name" lang="es">Respiración Consciente</span><span class="doc__where">Open in Google Drive</span></a></li><li><a href="https://drive.google.com/file/d/13yxAGxhsDSM-WfZMZgEibWRck5YU1gZq/view" target="_blank" rel="noopener"><img src="/media/writing-05-640.webp" width="640" height="904" alt="" loading="lazy" decoding="async"><span class="doc__name" lang="es">Meditación 33 segundos</span><span class="doc__where">Open in Google Drive</span></a></li><li><a href="https://drive.google.com/file/d/1UHop3pXOa7DxKMHHOVkgpZ7G3MjiAxAX/view" target="_blank" rel="noopener"><img src="/media/writing-06-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="doc__name" lang="en">Final Project</span><span class="doc__where">Open in Google Drive</span></a></li></ul>
+        <ul class="docs"><li><a href="https://drive.google.com/file/d/143lCXkRzR6jltZUfzYowg_AmErDjwZ-d/view" target="_blank" rel="noopener"><img src="/media/writing-01-640.webp" width="640" height="904" alt="" loading="lazy" decoding="async"><span class="doc__name" lang="es">Bienestar Emocional</span><span class="doc__where">Open in Google Drive</span></a></li><li><a href="https://drive.google.com/file/d/1KqW5kkhmSazVeKnNOvcx97PhS2R1mzFi/view" target="_blank" rel="noopener"><img src="/media/writing-02-640.webp" width="640" height="904" alt="" loading="lazy" decoding="async"><span class="doc__name" lang="es">Compañía Total</span><span class="doc__where">Open in Google Drive</span></a></li><li><a href="https://drive.google.com/file/d/1E_lbiyMlHMOtcFZYKHHklajD42KK6YAs/view" target="_blank" rel="noopener"><img src="/media/writing-03-640.webp" width="640" height="904" alt="" loading="lazy" decoding="async"><span class="doc__name" lang="es">Control Total</span><span class="doc__where">Open in Google Drive</span></a></li><li><a href="https://drive.google.com/file/d/1GKve3ECLBzUFzMmu72JnUUeyATQqlfYs/view" target="_blank" rel="noopener"><img src="/media/writing-04-640.webp" width="640" height="904" alt="" loading="lazy" decoding="async"><span class="doc__name" lang="es">Respiración Consciente</span><span class="doc__where">Open in Google Drive</span></a></li><li><a href="https://drive.google.com/file/d/13yxAGxhsDSM-WfZMZgEibWRck5YU1gZq/view" target="_blank" rel="noopener"><img src="/media/writing-05-640.webp" width="640" height="904" alt="" loading="lazy" decoding="async"><span class="doc__name" lang="es">Meditación 33 segundos</span><span class="doc__where">Open in Google Drive</span></a></li><li><a href="https://drive.google.com/file/d/1UHop3pXOa7DxKMHHOVkgpZ7G3MjiAxAX/view" target="_blank" rel="noopener"><img src="/media/writing-06-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="doc__name">Final Project</span><span class="doc__where">Open in Google Drive</span></a></li></ul>
         <details class="tools"><summary>Tools used</summary><ul>
           <li>ChatGPT 4.o mini for project structure, workflow defintions and scripts/prompts creation, Final Redaction.</li>
           <li>Canva: MVP Creation &amp; Edition, Adjustment, Mockups.</li>
@@ -427,7 +441,7 @@
           <img class="agency__logo" src="/media/logos/super-mega-automations-dark.svg" width="1785" height="567" alt="Super Mega Automations" loading="lazy">
           <h2 id="contact-title">Book a diagnosis with Super Mega Automations</h2>
           <p>Super Mega Automations is my AI agency. The diagnosis is booked on supermegaia.com.</p>
-          <a class="btn btn--primary" href="https://supermegaia.com/#agenda">Book a diagnosis</a>
+          <a class="btn btn--primary" href="https://supermegaia.com/en/#agenda">Book a diagnosis</a>
         </div>
         <div class="agency__contact">
           <h3>Let’s Build AI-Native Content</h3>
@@ -446,7 +460,7 @@
   <footer class="foot">
     <div class="container foot__grid">
       <a class="wordmark" href="#top">Johnny Montoya</a>
-      <p>AI architect and AI content creator. Founder of <a href="https://supermegaia.com/">Super Mega Automations</a>.</p>
+      <p>AI architect and AI content creator. Founder of <a href="https://supermegaia.com/en/">Super Mega Automations</a>.</p>
       <p class="foot__small">© 2026 Johnny Montoya</p>
     </div>
   </footer>

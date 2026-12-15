@@ -31,3 +31,10 @@ document.addEventListener('play', (event) => {
 // Close the phone menu after a jump.
 const menu = document.querySelector('.nav__menu');
 menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.removeAttribute('open')));
+
+// Language: remember the choice and land on the same section of the other page.
+document.querySelectorAll('[data-lang]').forEach((link) => link.addEventListener('click', () => {
+  try { localStorage.setItem('lang', link.dataset.lang); } catch { /* private mode: the link still works */ }
+  const section = [...document.querySelectorAll('main > section[id]')].filter((s) => s.getBoundingClientRect().top < window.innerHeight / 2).pop();
+  if (section && section.id !== 'hero') link.hash = section.id;
+}));

@@ -23,6 +23,7 @@ export function startHeroMorph(section, reduceMotion) {
   const stage = section.querySelector('.morph__stage');
   const text = section.querySelector('.morph__text');
   const toggle = section.querySelector('[data-motion-toggle]');
+  const words = document.documentElement.lang === 'es' ? { play: 'Reanudar', pause: 'Pausar' } : { play: 'Play', pause: 'Pause' };
   const pieces = [...section.querySelectorAll('.piece')];
   const count = pieces.length;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -191,7 +192,7 @@ export function startHeroMorph(section, reduceMotion) {
 
   toggle.addEventListener('click', () => {
     paused = !paused;
-    toggle.textContent = paused ? 'Play' : 'Pause';
+    toggle.textContent = paused ? words.play : words.pause;
     toggle.setAttribute('aria-pressed', String(paused));
   });
 
