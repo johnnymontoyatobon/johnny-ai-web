@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;600&family=Tomorrow:wght@600&display=swap">
-  <link rel="preload" as="image" href="/media/poster-johnny-ai-portrait.webp" fetchpriority="high">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-height: 30rem)').matches) document.documentElement.classList.add('morph-wait');</script>
   <link rel="stylesheet" href="./src/styles/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Johnny Montoya","jobTitle":"AI Architect and AI Content Creator","url":"https://johnny-ai.netlify.app/","worksFor":{"@type":"Organization","name":"Super Mega Automations","url":"https://supermegaia.com/"},"sameAs":["https://www.linkedin.com/in/johnny-montoya-tobon-5b949561","https://github.com/johnnymontoyatobon","https://www.youtube.com/@SerMejorAhora"]}</script>
 </head>
@@ -57,10 +57,30 @@
   </header>
 
   <main id="main">
-    <!-- Hero: the name, the role, and a 6-second AI video self-portrait -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div class="hero__text">
+    <!-- Hero: the name inside Johnny's own pieces, scattered, then a ring, then an arc as the page scrolls -->
+    <section class="morph" id="hero" aria-labelledby="hero-title">
+      <div class="morph__stage">
+        <ul class="morph__pieces" aria-label="Selected work">
+          <li class="piece" style="--i:0"><img src="/media/morph/johnny-front.webp" width="360" height="480" alt="AI portrait of Johnny Montoya" decoding="async" fetchpriority="high"></li>
+          <li class="piece" style="--i:1"><img src="/media/morph/talla8us-short.webp" width="360" height="480" alt="TALLA8US short: model holding a sneaker" decoding="async"></li>
+          <li class="piece piece--plate" style="--i:2"><img src="/media/logos/compendios-tributarios.webp" width="480" height="372" alt="Compendios Tributarios logo" decoding="async"></li>
+          <li class="piece" style="--i:3"><img src="/media/morph/floating-islands.webp" width="360" height="480" alt="Floating islands under a violet sky" decoding="async"></li>
+          <li class="piece" style="--i:4"><img src="/media/morph/black-sneaker.webp" width="360" height="480" alt="Black sneaker on a dark pedestal" decoding="async"></li>
+          <li class="piece" style="--i:5"><img src="/media/morph/n8n-workflow.webp" width="360" height="480" alt="AI agent workflow in n8n" decoding="async"></li>
+          <li class="piece" style="--i:6"><img src="/media/morph/johnny-talking.webp" width="360" height="480" alt="AI portrait of Johnny Montoya talking to camera" decoding="async"></li>
+          <li class="piece" style="--i:7"><img src="/media/morph/galaxy-ring.webp" width="360" height="480" alt="Figure under a galaxy ring" decoding="async"></li>
+          <li class="piece" style="--i:8"><img src="/media/logos/nutrycell.webp" width="480" height="571" alt="Nutrycell logo" decoding="async"></li>
+          <li class="piece" style="--i:9"><img src="/media/morph/flight-map.webp" width="360" height="480" alt="Night map of the Americas with a glowing flight path" decoding="async"></li>
+          <li class="piece" style="--i:10"><img src="/media/morph/super-mega-intro.webp" width="360" height="480" alt="Super Mega intro frame" decoding="async"></li>
+          <li class="piece piece--plate" style="--i:11"><img src="/media/logos/ser-mejor-ahora.webp" width="420" height="536" alt="Ser Mejor Ahora logo" decoding="async"></li>
+          <li class="piece" style="--i:12"><img src="/media/morph/viking-short.webp" width="360" height="480" alt="Viking short frame" decoding="async"></li>
+          <li class="piece" style="--i:13"><img src="/media/morph/johnny-desk.webp" width="360" height="480" alt="AI portrait of Johnny Montoya at a desk with a laptop" decoding="async"></li>
+          <li class="piece" style="--i:14"><img src="/media/morph/runway.webp" width="360" height="480" alt="Airplane on a runway at sunset" decoding="async"></li>
+          <li class="piece piece--dark" style="--i:15"><img src="/media/logos/sma-icono-neon.svg" width="540" height="487" alt="Super Mega Automations logo" decoding="async"></li>
+          <li class="piece" style="--i:16"><img src="/media/morph/white-sneaker.webp" width="360" height="480" alt="Hand holding a white sneaker" decoding="async"></li>
+          <li class="piece" style="--i:17"><img src="/media/morph/pet-awesome.webp" width="360" height="480" alt="Pet Awesome frame: cat in a desk bed" decoding="async"></li>
+        </ul>
+        <div class="morph__text">
           <h1 id="hero-title">Johnny Montoya</h1>
           <p class="hero__lede">AI architect and AI content creator, building agentic automations and AI video.</p>
           <div class="hero__actions">
@@ -68,15 +88,7 @@
             <a class="btn btn--line" href="#videos">Watch the reel</a>
           </div>
         </div>
-        <figure class="hero__media">
-          <div class="frame frame--hero" style="--ar:688/464">
-            <video id="hero-video" muted loop playsinline preload="metadata" width="688" height="464" poster="/media/poster-johnny-ai-portrait.webp" aria-label="AI video self-portrait of Johnny Montoya">
-              <source src="https://res.cloudinary.com/dbdte9tsr/video/upload/grok-video-c2f201c9-8c6c-40c8-bca0-44020cad3f89_tfj2an.mp4" type="video/mp4">
-            </video>
-            <button class="hero__toggle" type="button" data-video-toggle hidden aria-pressed="false">Pause</button>
-          </div>
-          <figcaption>AI video self-portrait, 6 seconds.</figcaption>
-        </figure>
+        <button class="hero__toggle" type="button" data-motion-toggle hidden aria-pressed="false" aria-label="Background motion">Pause</button>
       </div>
     </section>
 

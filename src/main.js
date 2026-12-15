@@ -1,3 +1,5 @@
+import { startHeroMorph } from './hero-morph.js';
+
 // Progressive enhancement only: every section, image and link works without this file.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -17,32 +19,13 @@ document.querySelectorAll('a.yt[data-yt]').forEach((link) => {
   });
 });
 
-// Hero video: plays muted only when motion is welcome, with a visible pause control.
-const hero = document.getElementById('hero-video');
-const toggle = document.querySelector('[data-video-toggle]');
-if (hero && toggle) {
-  const sync = () => {
-    const playing = !hero.paused;
-    toggle.textContent = playing ? 'Pause' : 'Play';
-    toggle.setAttribute('aria-pressed', String(!playing));
-  };
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => (hero.paused ? hero.play() : hero.pause()));
-  hero.addEventListener('play', sync);
-  hero.addEventListener('pause', sync);
-  if (!reduceMotion.matches) hero.play().catch(sync);
-  sync();
-  // Stop the loop when it is off screen.
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting && !hero.paused) { hero.pause(); hero.dataset.autoPaused = '1'; }
-    else if (entry.isIntersecting && hero.dataset.autoPaused) { delete hero.dataset.autoPaused; hero.play().catch(sync); }
-  }).observe(hero);
-}
+// Hero: the pieces morph with the scroll.
+const hero = document.getElementById('hero');
+if (hero) startHeroMorph(hero, reduceMotion);
 
 // Only one clip plays at a time.
 document.addEventListener('play', (event) => {
-  document.querySelectorAll('video').forEach((v) => { if (v !== event.target && v !== hero) v.pause(); });
-  if (event.target !== hero && hero && !hero.paused) hero.pause();
+  document.querySelectorAll('video').forEach((v) => { if (v !== event.target) v.pause(); });
 }, true);
 
 // Close the phone menu after a jump.

@@ -1,5 +1,5 @@
 /* Hallmark · shape: the reel as résumé, one long page in the order architect, clients, automation, process, reel, channel, funnel, image, writing, data, agency · genre: atmospheric · theme: custom · job: hire · idea: "every piece of work is shown at its true frame with the spec and the tool chain that made it" · vibe: "a projection room for an AI architect's reel"
- * paper: oklch(14% 0.014 262) · accent: oklch(88% 0.145 199) · display: Tomorrow (Super Mega brand face, verified) · body: IBM Plex Sans · hero: name and one sentence left, his 6-second AI video self-portrait right at its true 688 by 464 frame · nav: sticky bar, wordmark, seven tab links, one quiet action, a details menu on phones · footer: one line, the wordmark, the agency · imagery: Johnny's own AI videos, YouTube thumbnails and Google Sites images, no library photos · signature: campaign rows where a 16:9 commercial and its 9:16 shorts share one height because each column is weighted by its true aspect ratio
+ * paper: oklch(14% 0.014 262) · accent: oklch(88% 0.145 199) · display: Tomorrow (Super Mega brand face, verified) · body: IBM Plex Sans · hero: the name inside eighteen of his own pieces that go from scattered to a ring to an arc on scroll · nav: sticky bar, wordmark, seven tab links, one quiet action, a details menu on phones · footer: one line, the wordmark, the agency · imagery: Johnny's own AI videos, YouTube thumbnails and Google Sites images, no library photos · signature: campaign rows where a 16:9 commercial and its 9:16 shorts share one height because each column is weighted by its true aspect ratio
  * axes: dark/grotesk-heavy/chromatic-cyan · posture: full-palette (field paper, signal cyan for the primary action and focus, seal magenta drenching the Super Mega band, plate for client logos) · copy: verbatim (migrated from the Google Site at Johnny's request) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V4 · weakest: R, eleven sections because every Google Sites tab had to move; long tool lists folded into details so each screen leads with the work */
 /* Hallmark · waive 23 · seal magenta fills the Super Mega band as a declared surface · the agency band is the brand's own colour and the page's closing action */
@@ -57,20 +57,41 @@ a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent)
 @media (max-width: 30rem) { .nav__cta { display: none; } }
 
 /* ---------- hero ---------- */
-.hero { padding-block: var(--space-xl); min-height: calc(100svh - var(--nav-h)); display: grid; align-items: center; }
-.hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; }
-.hero__text { grid-column: 1 / span 5; display: grid; gap: var(--space-lg); }
+/* The stage sticks while the section scrolls; src/hero-morph.js moves the pieces. Without JS or with reduced motion the pieces rest in a CSS ring. */
+.morph { position: relative; }
+main > .morph { padding-block: 0; }
+.morph.is-live { height: 400svh; }
+.morph__stage { --stacked: 0; --piece-h: clamp(120px, 26svh, 230px); --ring: min(36vw, calc((100svh - var(--nav-h)) * 0.42)); position: relative; height: max(560px, calc(100svh - var(--nav-h))); overflow: clip; display: grid; place-items: center; isolation: isolate; }
+.morph.is-live .morph__stage { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); }
+.morph__stage::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--glow, 0.6); background: radial-gradient(42% 48% at 38% 42%, color-mix(in oklab, var(--color-accent) 17%, transparent), transparent 72%), radial-gradient(44% 50% at 64% 62%, color-mix(in oklab, var(--color-seal) 20%, transparent), transparent 72%); }
+.morph__pieces { position: absolute; inset: 0; z-index: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.piece { position: absolute; left: 50%; top: 50%; height: var(--piece-h); aspect-ratio: 3 / 4; border-radius: var(--radius-card); overflow: hidden; background: var(--color-paper-2); --turn: calc(var(--i) * 20deg); transform: translate(-50%, -50%) rotate(var(--turn)) translateY(calc(var(--ring) * -1)) rotate(calc(var(--turn) * -1)) scale(0.5); }
+.morph.is-live .piece { top: 0; will-change: transform, opacity; }
+.piece img { width: 100%; height: 100%; object-fit: cover; }
+.piece--plate { background: white; }
+.piece--dark { background: var(--color-paper-3); }
+.piece--plate img, .piece--dark img { object-fit: contain; padding: 12%; }
+.morph-wait:not(.morph-ready) .piece { opacity: 0; animation: piece-fallback 1ms 4s forwards; }
+@keyframes piece-fallback { to { opacity: 1; } }
+.morph__text { position: relative; z-index: var(--z-raised); display: grid; justify-items: center; gap: var(--space-md); text-align: center; width: min(92vw, 33rem); padding-inline: var(--space-md); }
+.morph__text h1 { font-size: clamp(2.75rem, min(6vw, 11svh), 5.75rem); text-shadow: 0 2px 28px var(--color-paper); }
 .hero__lede { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); max-width: 34ch; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
-.hero__media { grid-column: 6 / span 7; margin: 0; display: grid; gap: var(--space-xs); }
-.hero__media figcaption { font-size: var(--text-sm); color: var(--color-muted); }
-.hero__toggle { position: absolute; right: var(--space-sm); bottom: var(--space-sm); z-index: var(--z-raised); min-height: 44px; padding: 0 var(--space-md); border-radius: var(--radius-inner); border: 1px solid var(--color-rule-strong); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); cursor: pointer; transition: border-color var(--dur-short) var(--ease-out); }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-xs); }
+.hero__toggle { position: absolute; right: var(--gutter); top: var(--space-sm); z-index: calc(var(--z-raised) + 1); min-height: 44px; padding: 0 var(--space-md); border-radius: var(--radius-inner); border: 1px solid var(--color-rule-strong); background: color-mix(in oklab, var(--color-paper) 80%, transparent); color: var(--color-ink); font-size: var(--text-sm); cursor: pointer; transition: border-color var(--dur-short) var(--ease-out); }
 .hero__toggle:hover { border-color: var(--color-ink); }
 .hero__toggle:active { background: var(--color-paper-2); }
 .hero__toggle:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
-@media (max-width: 60rem) {
-  .hero { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
-  .hero__text, .hero__media { grid-column: 1 / -1; }
+/* Phones and tablets: pieces above, text below */
+@media (max-width: 64rem) {
+  .morph__stage { --stacked: 1; --piece-h: clamp(120px, 23svh, 220px); --ring: min(38vw, 24svh); place-items: end center; padding-bottom: var(--space-lg); }
+  .morph__text h1 { font-size: clamp(2.25rem, 10vw, 4rem); max-width: none; }
+  .piece { top: 32%; transform: translate(-50%, -50%) rotate(var(--turn)) translateY(calc(var(--ring) * -1)) rotate(calc(var(--turn) * -1)) scale(0.36); }
+  .morph .btn { padding-inline: var(--space-md); }
+}
+/* Landscape phones: text only */
+@media (max-height: 29.99rem) {
+  .morph__stage { height: auto; min-height: 0; padding-block: var(--space-xl); }
+  .morph__pieces { display: none; }
 }
 
 /* ---------- frames: every clip and still at its true aspect ---------- */
