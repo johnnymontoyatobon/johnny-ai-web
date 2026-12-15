@@ -191,6 +191,10 @@ figcaption { font-size: var(--text-sm); color: var(--color-muted); }
 .youtube__feature { margin: var(--space-3xl) 0 0; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: end; }
 .youtube__feature figcaption { display: grid; gap: var(--space-sm); }
 .youtube__feature h3 { font-size: var(--text-title); }
+.long { margin-top: var(--space-3xl); display: grid; justify-items: start; gap: var(--space-lg); }
+.long__head { display: grid; gap: var(--space-sm); }
+.long__head h3 { font-size: var(--text-3xl); line-height: 1.1; max-width: 24ch; }
+.series__grid.long__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
 .series { margin-top: var(--space-3xl); padding-top: var(--space-2xl); border-top: 1px solid var(--color-rule); }
 .series__grid { list-style: none; margin: var(--space-md) 0 var(--space-md); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); }
 .series__grid li { display: grid; gap: var(--space-xs); align-content: start; }
@@ -262,7 +266,7 @@ figcaption { font-size: var(--text-sm); color: var(--color-muted); }
   .clients__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .agency__grid { grid-template-columns: minmax(0, 1fr); }
   .docs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .series__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .series__grid, .series__grid.long__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 60rem) {
   .about__statement, .about__body, .about__lists { grid-column: 1 / -1; }
@@ -278,7 +282,7 @@ figcaption { font-size: var(--text-sm); color: var(--color-muted); }
   .channel__avatar img { max-width: 140px; }
 }
 @media (max-width: 40rem) {
-  .clients__list, .case__media--pair, .bot__grid, .series__grid { grid-template-columns: minmax(0, 1fr); }
+  .clients__list, .case__media--pair, .bot__grid, .series__grid, .series__grid.long__grid { grid-template-columns: minmax(0, 1fr); }
   .about__lists { grid-template-columns: minmax(0, 1fr); }
   .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .process__steps { grid-template-columns: minmax(0, 1fr); }
