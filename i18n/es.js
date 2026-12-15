@@ -18,8 +18,8 @@ const same = [
   'Día 6: Abundancia total (7 días de afirmaciones positivas)', 'Día 7: Transformación integral (7 días de afirmaciones positivas)', 'Poderoso decreto de abundancia',
   // Most viewed long-form videos
   'Cortisol Reset: Dreamy Ambience to Activate Parasympathetic System &amp; Stop Overthinking (1 Hour)',
-  'Deep Cellular Repair: Bioluminescent Fantasy Sleep Ambience for DNA Healing (1 Hour) | 432Hz',
-  'Vagus Nerve Reset: Flush Cortisol &amp; Stop Anxiety (1 Hour) | 528Hz Dreamy Sleep Ambience',
+  'Nervous System Reset • Deep Sleep Music in a Misty Nordic Fjord | Stress Relief, Calm Mind (2 Hours)',
+  'Cortisol Reset: Dreamy Ambience to Calm Your Mind (3 Hours)',
   'Sleep on Floating Islands | Dreamy Fantasy Ambience &amp; Deep Sleep Music (1 Hour)',
   'Floating Islands at Twilight: Deep Sleep Music for Lucid Dreaming (1 Hour)',
   '432Hz Deep Work Ambience | Dreamy Fantasy Focus Music &amp; Rain for Programming (1 Hour)',
@@ -233,7 +233,7 @@ const texts = {
   'Elevenlabs: Sound (Text-to-speech) Creation.': 'Elevenlabs: creación de sonido (texto a voz).',
   'CapCut: Audio &amp; Video edition, Thumbnail and mockups with emojis creation.': 'CapCut: edición de audio y video, creación de miniaturas y mockups con emojis.',
   'Long-form videos for sleep, calm and focus': 'Videos largos para dormir, calmarte y concentrarte',
-  'More than 85 videos of one to four hours, published since June 2026. These are the most viewed.': 'Más de 85 videos de una a cuatro horas, publicados desde junio de 2026. Estos son los más vistos.',
+  'More than 85 videos of one to four hours, published since June 2026. These are among the most viewed.': 'Más de 85 videos de una a cuatro horas, publicados desde junio de 2026. Estos están entre los más vistos.',
   'See all the videos': 'Ver todos los videos',
   '15:59 minutes': '15:59 minutos',
   'Video Series': 'Serie de videos',
@@ -318,6 +318,6 @@ const step = ': Prompt instruction to generative process creation, reference pic
 for (const tool of ['Google Vertex AI (Veo2)', 'Google Vertex AI (Veo3)', 'Google Vertex AI (Veo3.1)', 'Google AI Studio(Veo3.1)', 'Google Flow (Veo3.1)', 'Grok', 'Deepvid']) {
   for (const end of ['', '.']) texts[tool + step + end] = `${tool.replace('Studio(', 'Studio (')}: prompts para el proceso generativo, imagen de referencia como entrada y ajustes${end}`;
 }
-for (const title of same.filter((t) => /^(DIA|PODEROSO)|\(1 Hour\)/.test(t))) texts[`Play on YouTube: ${title}`] = `Reproducir en YouTube: ${title}`;
+for (const title of same.filter((t) => /^(DIA|PODEROSO)|\(\d Hours?\)/.test(t))) texts[`Play on YouTube: ${title}`] = `Reproducir en YouTube: ${title}`;
 
 export default { ...Object.fromEntries(same.map((t) => [t, t])), ...texts };
